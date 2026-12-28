@@ -1,0 +1,73 @@
+/* 唯基官网 · 全局配色、字体和植物底纹
+   保持纯白底与淡中性植物暗纹基调，并恢复学院学术红、哑光香槟金与艺术衬线数字变量。 */
+:root {
+  --forest: #10211B;
+  --forest-deep: #0A1511;
+  --pine: #1F3F33;
+  --sage: #587266;
+  --bronze: #A57E42;
+  --gold: #B48B4B;
+  --gold-bright: #DFC086;
+  --gold-deep: #87632D;
+  --champagne: #E8D5B0;
+  --crimson: #B4232C;
+
+  --paper: #fff;
+  --linen: #fff;
+  --ivory: #fff;
+
+  --ink: #17201C;
+  --ink-muted: #55615C;
+  --ink-faint: #66736D;
+  --rule: rgba(16, 33, 27, 0.13);
+  --rule-strong: rgba(16, 33, 27, 0.28);
+  --rule-light: rgba(255, 255, 255, 0.22);
+
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-editorial: "Cormorant Garamond", "Playfair Display", "Didot", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --gold-grad: linear-gradient(155deg, #F3E0B6 0%, #CFA663 52%, #926B31 100%);
+  --forest-bronze-grad: var(--ink);
+
+  --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-w: 1300px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body { margin: 0; background: var(--paper); overflow-x: clip; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; padding: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.surface-paper, .surface-linen, .surface-dark { background-color: var(--paper); }
+
+/* 保持队友确立的纯白极淡中性植物暗纹基调 */
+@supports (background-blend-mode: color-dodge) {
+  .surface-paper, .surface-linen, .surface-dark {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
+      linear-gradient(#0f141d, #0f141d),
+      url('../assets/tex_paper_botanical.png');
+    background-blend-mode: normal, color-dodge, normal;
+    background-size: 100% 100%, 100% 100%, 420px 420px;
+  }
+}

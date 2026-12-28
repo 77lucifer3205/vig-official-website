@@ -1,0 +1,81 @@
+/* 一级章节：每屏对齐 80px 顶栏高度，确保桌面整页翻屏精确 100svh 零接缝。 */
+.sec-academy::before {
+  content: ""; position: absolute; inset: 0;
+  background-color: rgb(107 92 65 / 7%); pointer-events: none;
+}
+
+@media (min-width: 981px) {
+  .main-sheet > section { min-height: 100vh; min-height: 100svh; }
+
+  .sec-majors, .sec-news, .sec-industry {
+    display: flex; align-items: center;
+    padding-block: calc(80px + clamp(14px, 3svh, 34px)) clamp(18px, 4svh, 46px);
+  }
+  .path-head { margin-bottom: clamp(20px, 3.6svh, 36px); }
+  .path-card { height: clamp(310px, 100svh - 286px, 570px); }
+
+  /* 08 · 赛事与圆桌论坛采用经典三屏海报画廊结构，完整占满单屏 */
+  .sec-events-page {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(220px, 1fr) auto;
+    padding-block: calc(80px + clamp(12px, 2.8svh, 30px)) clamp(18px, 3.5svh, 40px);
+  }
+  .ev5-top { width: 100%; }
+  .ev5-cinema { height: auto; }
+  .ev5-meta-band { margin-top: clamp(12px, 2svh, 24px); padding-bottom: clamp(10px, 1.8svh, 20px); }
+  .ev5-rail-item { padding-block: clamp(10px, 1.6svh, 18px); }
+
+  @media (max-width: 1120px) {
+    .path-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .path-name { font-size: 22px; }
+    .ev5-rail { grid-template-columns: repeat(4, 1fr); }
+    .ev5-rail-item { padding-inline: 10px; }
+    .news-mag-grid { grid-template-columns: 1.08fr 1fr 1fr; gap: 18px; }
+    .news-sub-card { grid-template-columns: 38% 1fr; gap: 12px; }
+    .portal-img-tile { padding: 10px; }
+  }
+  @media (max-height: 680px) {
+    .sec-about { padding-block: 86px 10px; }
+    .sec-about .sec-intro-split { margin-bottom: 14px; }
+    .epfl-item { padding-block: 6px; }
+    .epfl-right-col, .epfl-list-box { gap: 8px; }
+    .news-sub-card { padding-bottom: 10px; }
+    .news-mid-stack { gap: 12px; }
+    .portal-img-tile { height: 98px; }
+  }
+  @media (max-height: 759px) {
+    .news-masthead { padding-bottom: 14px; margin-bottom: 28px; }
+    .news-tab::after { bottom: -15px; }
+    .news-lead-img { height: clamp(155px, 100svh - 490px, 250px); }
+    .news-sub-thumb { height: clamp(84px, 100svh / 3 - 115px, 128px); }
+  }
+}
+
+/* 弹层独立滚动，不把滚动传给背后的章节。 */
+html:has(.major-subpage.open, .modal-mask.open, dialog[open]) {
+  overflow: hidden; scrollbar-gutter: stable;
+}
+.major-subpage, .modal-card { overscroll-behavior: contain; }
+
+/* 窄屏移动端保留自然阅读 */
+@media (max-width: 980px) {
+  .sec-events-page {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(200px, 1fr) auto;
+    padding-block: 92px 28px;
+  }
+  .ev5-top { width: 100%; padding-inline: 5vw; margin-bottom: 16px; gap: 12px; align-items: center; }
+  .ev5-brand { font-size: clamp(27px, 6vw, 42px); }
+  .ev5-topic { display: none; }
+  .ev5-cinema { height: auto; }
+  .sec-events-page .container { width: 100%; padding-inline: 5vw; }
+  .ev5-meta-band { margin-top: 16px; padding-bottom: 12px; }
+  .ev5-sum-title { font-size: 19px; }
+  .ev5-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev5-rail-item { padding: 10px 10px; gap: 3px; }
+  .ev5-r-num { font-size: 20px; }
+  .ev5-prev { left: 12px; }
+  .ev5-next { right: 12px; }
+}

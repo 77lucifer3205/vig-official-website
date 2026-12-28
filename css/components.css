@@ -1,0 +1,414 @@
+/* ============================================================
+   VIG 官网 · 全局交互组件库 (css/components.css)
+   ------------------------------------------------------------
+   1. .btn-curtain     卷帘上扫 + 双行文字滚动 + 穿隧道箭头主按钮
+   2. .btn-snohetta    极简横线拉伸箭头链接
+   3. .dbl-chev-btn    全站统一高级加粗双箭头轮播按键（首页/产教/国际/赛事）
+   4. .cinema-play     外环旋转双环哑光视频播放镜片
+   5. .temp-nav        居中加显顶部导航栏 + 悬停二级栏目下拉框架
+   6. .modal-mask      通用二级详情弹窗
+============================================================ */
+
+/* 1. Curtain-Wipe + Rolling Dual-Text + Pass-Through SVG Arrow Tunnel Button */
+.btn-curtain {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--ivory);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.38s var(--ease-quint), border-color 0.35s ease;
+  white-space: nowrap;
+}
+.btn-curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold-bright);
+  transform: translateY(102%);
+  transition: transform 0.44s var(--ease-quint);
+  z-index: -1;
+}
+.btn-curtain:hover::before { transform: translateY(0); }
+.btn-curtain:hover { color: var(--forest-deep); }
+
+.btn-curtain--ivory { background: var(--ivory); color: var(--forest); }
+
+.btn-curtain--line { background: transparent; color: var(--forest); border: 1px solid var(--rule-strong); }
+.btn-curtain--line::before { background: var(--forest); }
+.btn-curtain--line:hover { color: var(--ivory); border-color: var(--forest); }
+
+.btn-curtain--lightline { background: transparent; color: var(--ivory); border: 1px solid rgba(255, 255, 255, 0.54); }
+.btn-curtain--lightline::before { background: var(--ivory); }
+.btn-curtain--lightline:hover { color: var(--forest); border-color: var(--ivory); }
+
+.roll-wrap {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3em;
+}
+.roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.44s var(--ease-quint);
+}
+.btn-curtain:hover .roll-track { transform: translateY(-50%); }
+
+/* Clipped Pass-Through Arrow Tunnel */
+.arrow-tunnel {
+  position: relative;
+  width: 16px; height: 16px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.arrow-tunnel svg {
+  position: absolute;
+  transition: transform 0.44s var(--ease-quint);
+}
+.arrow-tunnel .a1 { transform: translateX(0); }
+.arrow-tunnel .a2 { transform: translateX(-140%); }
+.btn-curtain:hover .arrow-tunnel .a1,
+.btn-snohetta:hover .arrow-tunnel .a1,
+.talent-photo-card:hover .arrow-tunnel .a1,
+.path-card:hover .arrow-tunnel .a1 { transform: translateX(140%); }
+.btn-curtain:hover .arrow-tunnel .a2,
+.btn-snohetta:hover .arrow-tunnel .a2,
+.talent-photo-card:hover .arrow-tunnel .a2,
+.path-card:hover .arrow-tunnel .a2 { transform: translateX(0); }
+
+.arrow-tunnel.diag .a2 { transform: translate(-120%, 120%); }
+.ft-consult:hover .arrow-tunnel.diag .a1 { transform: translate(120%, -120%); }
+.ft-consult:hover .arrow-tunnel.diag .a2 { transform: translate(0, 0); }
+
+/* 2. Editorial Arrow Link + Animated Baseline Draw */
+.btn-snohetta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--forest);
+}
+.btn-snohetta::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--rule-strong);
+}
+.btn-snohetta::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-quint);
+  z-index: 2;
+}
+.btn-snohetta:hover::before { transform: scaleX(1); }
+.btn-snohetta .s-lbl { transition: transform 0.5s var(--ease-quint); }
+.btn-snohetta:hover .s-lbl { transform: translateX(5px); }
+
+/* 3. 全站统一无圆圈纯白等大双折线箭头（严格还原手绘修长平行双峰 « »） */
+.dbl-chev-btn {
+  position: relative;
+  width: 56px;
+  height: 68px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  transition: transform 0.32s var(--ease-quint), opacity 0.25s ease;
+}
+.dbl-chev-btn svg {
+  width: 34px;
+  height: 48px;
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+  transition: transform 0.34s var(--ease-quint), filter 0.3s ease;
+}
+.dbl-chev-btn .chev-lead,
+.dbl-chev-btn .chev-trail {
+  stroke-width: 3.1;
+  opacity: 1;
+}
+.dbl-chev-btn:hover svg {
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.82)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.62));
+}
+.dbl-chev-btn.prev:hover svg { transform: translateX(-5px) scale(1.06); }
+.dbl-chev-btn.next:hover svg { transform: translateX(5px) scale(1.06); }
+.dbl-chev-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
+
+/* 4. Dual-Ring Rotating Architectural Matte Play Disc */
+.cinema-play {
+  position: relative;
+  width: 82px; height: 82px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  cursor: pointer;
+}
+.cinema-play-ring {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  color: rgba(255, 255, 255, 0.72);
+  transition: transform 0.7s var(--ease-quint), color 0.3s ease;
+}
+.cinema-play-core {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--forest);
+  display: grid; place-items: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  transition: transform 0.42s var(--ease-quint), background 0.32s ease;
+}
+.cinema-play:hover .cinema-play-ring { transform: rotate(55deg) scale(1.14); color: var(--gold-bright); }
+.cinema-play:hover .cinema-play-core { background: var(--gold-bright); transform: scale(1.06); }
+
+/* ============================================================
+   5. 黑底白字旗舰顶栏（放大官方院标 + 居中主导航 + 黑底白字极简下拉框架）
+============================================================ */
+.temp-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 95;
+  height: 80px;
+  display: grid;
+  grid-template-columns: minmax(276px, 1.12fr) auto minmax(140px, 0.88fr);
+  align-items: center;
+  gap: 18px;
+  padding: 0 28px;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(20, 26, 24, 0.54) 0%, rgba(20, 26, 24, 0.18) 76%, transparent 100%);
+  transition: background-color 0.34s ease, border-color 0.34s ease, box-shadow 0.34s ease;
+}
+/* 浅透烟墨黑（比纯黑更轻盈通透，零液态玻璃模糊，白字对比度依然锐利） */
+.temp-nav.solid,
+.temp-nav.nav-hovering {
+  background: rgba(34, 40, 38, 0.80);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 10px 28px rgba(10, 18, 15, 0.15);
+}
+.temp-brand {
+  justify-self: start;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 58px;
+  overflow: visible;
+  flex-shrink: 0;
+  z-index: 4;
+}
+/* 首页状态：破框放大至 ~88×263px 大气垂落于顶栏下方；滚至内页或悬停菜单时丝滑缩回顶栏内 */
+.temp-brand-logo {
+  display: block;
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  transform-origin: left top;
+  transform: translate3d(0, 10px, 0) scale(1.52);
+  filter: drop-shadow(0 4px 16px rgba(6, 14, 11, 0.42));
+  will-change: transform;
+  transition: transform 0.6s var(--ease-quint), filter 0.42s ease, opacity 0.25s ease;
+}
+.temp-nav.solid .temp-brand-logo,
+.temp-nav.nav-hovering .temp-brand-logo {
+  transform: translate3d(0, 1px, 0) scale(0.95);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.22));
+}
+.temp-brand:hover .temp-brand-logo { opacity: 0.94; }
+
+.temp-nav-links {
+  justify-self: center;
+  display: flex;
+  align-items: stretch;
+  gap: 19px;
+  height: 80px;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.nav-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 3px;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.34);
+  transition: color 0.24s ease;
+}
+.temp-nav.solid .nav-trigger,
+.temp-nav.nav-hovering .nav-trigger { text-shadow: none; }
+/* 极细香槟金齐平底线，彻底抹平凸出厚白块 */
+.nav-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1.5px;
+  background: var(--gold-bright);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.32s var(--ease-quint);
+}
+.nav-item:hover .nav-trigger,
+.nav-item:focus-within .nav-trigger {
+  color: #FFFFFF;
+}
+.nav-item:hover .nav-trigger::after,
+.nav-item:focus-within .nav-trigger::after {
+  transform: scaleX(1);
+}
+.nav-caret {
+  width: 11px;
+  height: 11px;
+  opacity: 0.68;
+  transition: transform 0.3s var(--ease-quint), opacity 0.25s ease;
+}
+.nav-item:hover .nav-caret,
+.nav-item:focus-within .nav-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* 浅透烟墨黑极简下拉框架（与顶栏平接无缝，零凸出厚白线，零液态玻璃） */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  min-width: 220px;
+  width: max-content;
+  max-width: 310px;
+  padding: 10px 8px;
+  background: rgba(36, 42, 40, 0.83);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: none;
+  box-shadow: 0 18px 44px rgba(10, 18, 15, 0.22), 0 4px 12px rgba(10, 18, 15, 0.10);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.22s ease, transform 0.3s var(--ease-quint), visibility 0.22s ease;
+  z-index: 110;
+}
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.nav-dd-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: left;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.26s var(--ease-quint);
+}
+.nav-dd-link::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 2px;
+  background: #FFFFFF;
+  transform: scaleY(0);
+  transition: transform 0.24s var(--ease-quint);
+}
+.nav-dd-link svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  color: #FFFFFF;
+  transform: translateX(-4px);
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-quint);
+  flex-shrink: 0;
+}
+.nav-dd-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  padding-left: 18px;
+}
+.nav-dd-link:hover::before { transform: scaleY(1); }
+.nav-dd-link:hover svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.temp-nav-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-guide-btn,
+.nav-guide-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  border: 1.25px solid rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+.nav-guide-btn:hover,
+.nav-guide-btn:focus-visible {
+  background: rgba(223, 192, 134, 0.16);
+  color: #F6DFAC;
+  border-color: var(--gold-bright);
+  outline: none;
+}
+
+/* 6. Standard Detail Modal */
+.modal-mask { position: fixed; inset: 0; z-index: 260; background: rgba(16, 23, 20, 0.46); display: grid; place-items: center; padding: 24px; opacity: 0; visibility: hidden; pointer-events: none; overscroll-behavior: contain; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.modal-mask.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.modal-card { width: min(740px, 94vw); max-height: 86vh; overflow-y: auto; background: var(--paper); color: var(--ink); padding: 36px 40px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18); transform: translateY(14px); transition: transform 0.36s var(--ease-quint); }
+.modal-mask.open .modal-card { transform: translateY(0); }
